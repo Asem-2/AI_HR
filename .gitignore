@@ -1,0 +1,25 @@
+# Environment variables and secrets
+.env
+.env.*
+
+# Python virtual environments
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+
+# IDE
+.idea/
+
+# Ruff cache
+.ruff_cache/
+
+# Django generated files
+media/
+staticfiles/
+
+# Logs
+*.log
