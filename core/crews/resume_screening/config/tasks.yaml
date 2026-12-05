@@ -1,0 +1,39 @@
+resume_screening_task:
+  description: >
+    Inputs:
+
+    **candidate_resume:** {candidate_resume}
+    **job_title:** {job_title}
+    **job_description:** {job_description}
+    **required_skills:** {required_skills}
+
+    Task:
+
+    1. Extract the candidate's technical skills and soft skills from the resume.
+       Compare them with the job requirements and identify matching strengths
+       and missing skills.
+
+    2. Calculate a compatibility score from 0 to 100 and provide exactly
+       one recommendation:
+       - "proceed": Strong match, invite to interview.
+       - "hold": Partial match, requires human review.
+       - "reject": Weak match.
+
+    3. Write a short 2-3 sentence summary justifying the assigned score
+       based on the candidate's qualifications and job requirements.
+
+  expected_output: >
+    Return only a JSON object. Do not wrap it in Markdown or JSON fences.
+    Start directly with { and follow this exact structure:
+
+    {
+      "score": 0,
+      "extracted_technical_skills": ["skill"],
+      "extracted_soft_skills": ["skill"],
+      "strengths": ["strength"],
+      "missing_skills": ["skill"],
+      "recommendation": "proceed",
+      "summary": "A short 2-3 sentence justification of the score"
+    }
+
+  agent: resume_screening_agent

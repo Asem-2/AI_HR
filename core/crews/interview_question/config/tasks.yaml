@@ -1,0 +1,56 @@
+interview_question_task:
+  description: >
+    Inputs:
+      candidate_resume: {candidate_resume}
+      job_title: {job_title}
+      job_description: {job_description}
+      screening_report: {screening_report}
+
+    Task:
+      1. Analyze the candidate's resume and screening report to understand
+         their qualifications, skills, strengths, and missing skills.
+
+      2. Review the job title, description, and requirements to identify
+         the technical and behavioral competencies needed for the role.
+
+      3. Generate technical questions to verify the candidate's skills
+         and probe the missing skills identified in the screening report.
+
+      4. Generate behavioral questions to assess the candidate's soft skills,
+         communication, problem-solving, and fit for the role.
+
+      5. Generate follow-up questions that explore specific work experiences,
+         achievements, qualifications, or gaps identified in the resume
+         and screening report.
+
+      6. Ensure all questions are relevant, clear, non-repetitive,
+         and tailored to the candidate and the job position.
+
+      7. Do not assume qualifications or experiences that are not
+         supported by the provided inputs.
+
+  expected_output: >
+    Return ONLY a JSON object (do NOT wrap it in ```json fences).
+    Start directly with { using this exact structure:
+
+    {
+      "technical_questions": [
+        "Question about a required technical skill?",
+        "Question exploring a missing skill?"
+      ],
+      "behavioral_questions": [
+        "Question assessing communication or teamwork?"
+      ],
+      "follow_up_questions": [
+        "Question exploring a specific experience or qualification?"
+      ]
+    }
+
+    Rules:
+      - All three keys must be included.
+      - Each key must contain a list of strings.
+      - Questions must be tailored to the candidate and job position.
+      - Avoid duplicate or generic questions.
+      - Do not invent candidate experiences or qualifications.
+
+  agent: interview_question_generator
