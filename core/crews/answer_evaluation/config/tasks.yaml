@@ -1,0 +1,58 @@
+answer_evaluation_task:
+  description: |
+    ### Inputs:
+    - **job_title:** {job_title}
+    - **job_description:** {job_description}
+    - **required_skills:** {required_skills}
+    - **screening_report:** {screening_report}
+    - **qa_pairs:** {qa_pairs}
+
+    ### Task:
+    Evaluate the candidate's interview answers objectively.
+
+    1. Review the job title, job description, and required skills.
+    2. Review the screening report to understand the candidate's initial
+       strengths and missing skills.
+    3. Evaluate every question and its corresponding answer in qa_pairs.
+    4. Assign each answer a score from 0 to 10 based on:
+       - Technical accuracy.
+       - Relevance to the question.
+       - Depth and clarity.
+       - Evidence of practical experience.
+    5. Use only information explicitly provided in the candidate's answers.
+       Do not invent qualifications, experience, or achievements.
+    6. Give low scores to empty, very short, irrelevant, or unsupported answers.
+    7. Calculate interview_score as a percentage from 0 to 100:
+       (sum of answer scores / (number of answers * 10)) * 100.
+    8. Identify the candidate's demonstrated strengths and remaining concerns.
+    9. Recommend exactly one outcome:
+       - hire: strong answers and sufficient evidence of required skills.
+       - hold: mixed answers or insufficient evidence requiring further review.
+       - reject: consistently weak, irrelevant, or incorrect answers.
+    10. Provide a concise, evidence-based summary.
+
+    Return only valid JSON matching expected_output.
+
+  expected_output: >
+    Return ONLY a JSON object (do NOT wrap it in markdown fences),
+    using this exact structure:
+
+    {
+      "answers": [
+        {
+          "order": 1,
+          "category": "technical",
+          "question": "Original interview question",
+          "answer": "Candidate's answer",
+          "score": 0,
+          "feedback": "Specific evaluation of the answer"
+        }
+      ],
+      "interview_score": 0.0,
+      "strengths": ["Demonstrated strength"],
+      "concerns": ["Identified concern"],
+      "recommendation": "hold",
+      "summary": "Overall evidence-based evaluation"
+    }
+
+  agent: answer_evaluator
