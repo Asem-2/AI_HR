@@ -48,7 +48,7 @@ class HrPipelineFlow(Flow[HrPipelineState]):
         return self.state.interview_output
 
     @listen(generate_questions)
-    def combine_resuls(self):
+    def combine_results(self):
         self.state.final_output = {
             "screening_report": self.state.screening_output,
             "interview_questions": self.state.interview_output
